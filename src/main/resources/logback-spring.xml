@@ -13,7 +13,7 @@
         </encoder>
     </appender>
 
-    <springProfile name="nais">
+    <springProfile name="!local">
         <root>
             <level value="INFO" />
             <appender-ref ref="stdout_json" />
