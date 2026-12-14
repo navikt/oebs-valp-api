@@ -26,7 +26,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         if: github.event.pull_request.user.login == 'dependabot[bot]'
 
-      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
         if: github.event.pull_request.user.login == 'dependabot[bot]'
         with:
           java-version: '21'
@@ -44,14 +44,14 @@ jobs:
 
       - name: Push Docker image to GAR
         if: github.event.pull_request.user.login == 'dependabot[bot]'
-        uses: nais/docker-build-push@d3a1f7e259ecc381a50435e1d4add9059429ebd7
+        uses: nais/docker-build-push@3e42fae6ac1ea2bd479af6e343f711cc0a47f6ef
         id: docker-build-push
         with:
           team: team-oebs
 
       - name: Deploy to dedicated dependabot workload
         if: github.event.pull_request.user.login == 'dependabot[bot]'
-        uses: nais/deploy/actions/deploy@6a9dcd6df697ec2d38edc78cadb0b9acd1232f50
+        uses: nais/deploy/actions/deploy@92b98b553310e3c9b581006f6c5fa969efd3d3e0
         env:
           CLUSTER: dev-fss
           RESOURCE: .nais/nais-dependabot.yaml
