@@ -13,6 +13,10 @@ spec:
 
   ttl: 7m
 
+  env:
+  - name: SPRING_PROFILES_ACTIVE
+    value: dependabot
+
   envFrom:
     - secret: dependabot-oebs-t1
 

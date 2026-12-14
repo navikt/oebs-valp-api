@@ -1,0 +1,14 @@
+oebs:
+  environment: OEBSP
+
+token:
+  target: api://tiltaksokonomi-mock/.default
+
+tiltaksokonomi:
+  base.url: https://mock-tiltaksokonomi.net/
+
+scheduled:
+  time.faktura: 0 * * * * *
+  time.bestilling: 0 * * * * *
+
+nais-token-endpoint: http://mock/api/v1/token
