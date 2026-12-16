@@ -51,7 +51,7 @@ jobs:
 
       - name: Deploy to dedicated dependabot workload
         if: github.event.pull_request.user.login == 'dependabot[bot]'
-        uses: nais/deploy/actions/deploy@c9daf8cb60fe658773964ad6d548d92d441705c7
+        uses: nais/deploy/actions/deploy@427e29c94d911626a023a76f402f6dcae1f840b7
         env:
           CLUSTER: dev-fss
           RESOURCE: .nais/nais-dependabot.yaml
